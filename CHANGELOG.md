@@ -63,6 +63,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 * **Breaking:** The `TryFrom<ParameterValue>` and `TryFrom<ReturnValue>` impls of value types such as `i32` and `String`. Use `SupportedType::from_value`.
 * **Breaking:** `HyperlightError::UnexpectedParameterValueType` and `UnexpectedReturnValueType`, and the `func::Error` variants of the same names. Nothing constructed them.
 
+### Fixed
+* `host_bindgen!` and `guest_bindgen!` no longer panic when an interface uses a type alias from another interface, as `wasi:http` 0.3 does with `duration`.
+
 ## [v0.20.0] - 2026-12-09
 
 ### Added
