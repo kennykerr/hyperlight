@@ -72,6 +72,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 * `host_bindgen!` and `guest_bindgen!` no longer panic on types and resources defined or used directly in a world.
 * `guest_bindgen!` no longer generates invalid Rust for an imported resource whose methods use another resource or a `use`d type, as `wasi:http` 0.3 `request` does.
 * `host_bindgen!` no longer generates invalid Rust for an imported function that takes a borrowed resource before an owned one, such as a resource method with an owned resource parameter.
+* Fix undefined behavior when a guest passes an invalid `char` to a host function from the component bindings. The host function panics instead, as on other malformed input.
 
 ## [v0.20.0] - 2026-12-09
 
